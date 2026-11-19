@@ -1,0 +1,32 @@
+# Virtual environment & IDE
+.venv/
+.vscode/
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+
+# Datasets and large directories (specifically Sentinel-2)
+**/Sentinel_2/
+dataset_construction/Sentinel_2/
+Sentinel_2/
+dataset_construction/data/
+dataset_construction/test_data/
+test_data/
+HAIE_2-0*
+
+# Large archives and binaries (>100MB blocked by GitHub)
+*.zip
+*.7z
+*.tar.gz
+*.parquet
+!configs/legacy_manifests/*.parquet
+*.tif
+*.tiff
+*.gpkg
+
+# Credentials, secrets, and environment files
+client_secrets.json
+token.pickle
+credentials.json
+*.env

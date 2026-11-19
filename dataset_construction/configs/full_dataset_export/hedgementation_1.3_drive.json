@@ -1,0 +1,12 @@
+{
+  "source": "data/gpkgs/hedgementation_dataset_1.3/initial_metadata.geojson",
+  "destination_type": "drive",
+  "satellite_folder": "hedgementation_1_3_X",
+  "hedgerow_folder": "hedgementation_1_3_y",
+  "identity_folder": "hedgementation_1_3_y_id",
+  "cloud_folder": "hedgementation_1_3_X_cloud",
+  "rpg_folder": "hedgementation_1_3_rpg",
+  "aef_folder": "hedgementation_1_3_aef",
+  "no_cloud_filter": true,
+  "rpg_path": "data/raw/rpg/PARCELLES_GRAPHIQUES.shp"
+}
