@@ -770,8 +770,9 @@ class Trainer:
     def _get_full_dataset_frame(self):
         """Return all metadata rows filtered to the trainer's size_group."""
         library = MetadataLibrary()
-        return library._resolve_metadata(None, size_group=SizeGroup.LARGE)
-
+        # VY change to SMALL dataset: return library._resolve_metadata(None, size_group=SizeGroup.LARGE)
+        return library._resolve_metadata(None, size_group=SizeGroup.coerce(self.config.size_group))
+    
     def _perform_inference_for_full_dataset(self, tempdir: str):
         """Evaluate model performance on each patch in the full dataset."""
         full_dataset_frame = self._get_full_dataset_frame()
@@ -808,7 +809,12 @@ class Trainer:
         now_timestamp = time.strftime(
             "%Y-%m-%d %H:%M:%S", time.localtime(time.time())
         )
-        most_recent_commit = Repo(".").head.commit
+        # most_recent_commit = Repo(".").head.commit # Replaced with following block as repository is different when running in a container
+        try:
+            most_recent_commit = Repo(".", search_parent_directories=True).head.commit
+        except Exception:
+            from types import SimpleNamespace
+            most_recent_commit = SimpleNamespace(hexsha="unknown", message="")#VY SimpleNamespace(hexsha="unknown")
 
         params_path = os.path.join(tempdir, "params.json")
         with open(params_path, "w+") as outfile:

@@ -163,11 +163,17 @@ def train(
         else:
             cfg["save_results"] = False
 
-        if data_path is not None:
-            cfg["dataset_root"] = data_path
+        # Resolve the dataset path at launch time so a stale serialized config
+        # cannot point training back to a previous local dataset location.
+        resolved_data_path = data_path or os.environ.get("DATASET_ROOT")
+        if resolved_data_path:
+            cfg["dataset_root"] = os.path.abspath(os.path.expanduser(resolved_data_path))
+        logger.info(f"  dataset_root: {cfg.get('dataset_root')}")
 
-        if cache_dir is not None:
-            cfg["cache_dir"] = cache_dir
+        resolved_cache_dir = cache_dir or os.environ.get("CACHE_DIR")
+        if resolved_cache_dir:
+            cfg["cache_dir"] = os.path.abspath(os.path.expanduser(resolved_cache_dir))
+        logger.info(f"  cache_dir: {cfg.get('cache_dir')}")
 
         if num_workers is not None:
             cfg["num_workers"] = num_workers

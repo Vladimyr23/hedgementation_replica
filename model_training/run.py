@@ -295,7 +295,7 @@ def run(
                 data_path=data_path,
                 cache_dir=cache_dir,
                 num_workers=num_workers,
-                batch_size=batch_size if batch_size != 4 else None,
+                batch_size=batch_size, # if batch_size != 4 else None,
                 smoke_test=smoke_test,
             )
             if result == 1:
